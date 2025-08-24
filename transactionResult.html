@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transaction History - Safeguard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body class="bg-gradient">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🔒</div>
+        <span class="logo-text">Safeguard</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="new-transaction.html">New Check</a>
+        <a href="transactions.html">History</a>
+      </nav>
+      <div class="profile">👤</div>
+    </header>
+
+    <main class="hero">
+      <h2>Transaction History</h2>
+      <table class="txn-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Amount</th>
+            <th>Account</th>
+            <th>Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="txnTableBody">
+          <!-- Transactions will load from JS -->
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Transaction - Safeguard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body class="bg-gradient">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🔒</div>
+        <span class="logo-text">Safeguard</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="new-transaction.html">New Check</a>
+        <a href="transactions.html">History</a>
+      </nav>
+      <div class="profile">👤</div>
+    </header>
+
+    <main class="hero">
+      <h2>Check New Transaction</h2>
+      <form id="txnForm" class="txn-form">
+        <input type="number" id="amount" placeholder="Enter Amount" required />
+        <input
+          type="text"
+          id="accountNo"
+          placeholder="Account Number"
+          required
+        />
+        <input type="text" id="location" placeholder="Location" required />
+        <button type="submit" class="btn blue">Check</button>
+      </form>
+      <div id="result" class="result-box"></div>
+    </main>
+  </body>
+</html>
