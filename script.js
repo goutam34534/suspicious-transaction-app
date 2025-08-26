@@ -1,60 +1,51 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("txnForm");
-  const resultBox = document.getElementById("result");
-  const tableBody = document.getElementById("txnTableBody");
+// Mock transaction history
+const history = [
+  { id: "TXN001", amount: 4500, time: "14:20", location: "Indore" },
+  { id: "TXN002", amount: 5200, time: "15:45", location: "Indore" },
+  { id: "TXN003", amount: 4800, time: "11:10", location: "Indore" },
+];
 
-  // Handle New Transaction Form
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const amount = document.getElementById("amount").value;
-      const accountNo = document.getElementById("accountNo").value;
-      const location = document.getElementById("location").value;
+// Pattern check
+function checkPattern(newTxn, history) {
+  const avg = history.reduce((sum, t) => sum + t.amount, 0) / history.length;
+  const txnHour = parseInt(newTxn.time.split(":")[0]);
 
-      let status = "✅ Safe";
-      if (amount > 10000) status = "⚠️ Suspicious";
-      if (amount > 50000) status = "❌ Fraud";
-
-      resultBox.innerHTML = `
-        <div class="card">
-          <h3>Transaction Result</h3>
-          <p><b>Amount:</b> ${amount}</p>
-          <p><b>Account:</b> ${accountNo}</p>
-          <p><b>Location:</b> ${location}</p>
-          <p><b>Status:</b> ${status}</p>
-        </div>
-      `;
-
-      // Save transaction in localStorage
-      const txn = {
-        id: Date.now(),
-        amount,
-        accountNo,
-        location,
-        status,
-      };
-      const transactions =
-        JSON.parse(localStorage.getItem("transactions")) || [];
-      transactions.push(txn);
-      localStorage.setItem("transactions", JSON.stringify(transactions));
-    });
+  let alerts = [];
+  if (newTxn.amount > avg * 3) {
+    alerts.push("⚠️ Unusually high transaction compared to history");
   }
-
-  // Load Transaction History
-  if (tableBody) {
-    const transactions = JSON.parse(localStorage.getItem("transactions")) || [];
-    tableBody.innerHTML = transactions
-      .map(
-        (txn) => `
-      <tr>
-        <td>${txn.id}</td>
-        <td>${txn.amount}</td>
-        <td>${txn.accountNo}</td>
-        <td>${txn.location}</td>
-        <td>${txn.status}</td>
-      </tr>
-    `
-      )
-      .join("");
+  if (txnHour < 6 || txnHour > 22) {
+    alerts.push("🌙 Transaction happened at unusual night time");
   }
+  return alerts.length ? alerts : ["✅ Normal transaction pattern"];
+}
+
+// Location check
+function checkLocation(newTxn, history) {
+  const trustedLocations = [...new Set(history.map((t) => t.location))];
+  if (!trustedLocations.includes(newTxn.location)) {
+    return ["📍 Location mismatch: Transaction from " + newTxn.location];
+  }
+  return ["✅ Location matches with history"];
+}
+
+// Handle form submit
+document.getElementById("txnForm")?.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const amount = parseFloat(document.getElementById("amount").value);
+  const time = document.getElementById("time").value;
+  const location = document.getElementById("location").value;
+
+  const newTxn = { amount, time, location };
+
+  const patternAlerts = checkPattern(newTxn, history);
+  const locationAlerts = checkLocation(newTxn, history);
+
+  const allAlerts = [...patternAlerts, ...locationAlerts];
+
+  document.getElementById(
+    "result"
+  ).innerHTML = `<div class="card"><h3>Transaction Analysis</h3><p>${allAlerts.join(
+    "<br>"
+  )}</p></div>`;
 });

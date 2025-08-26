@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Transaction - Safeguard</title>
+    <title>New Transaction Check</title>
     <link rel="stylesheet" href="style.css" />
-    <script defer src="script.js"></script>
   </head>
   <body class="bg-gradient">
     <header class="header">
@@ -15,26 +14,38 @@
       </div>
       <nav class="nav">
         <a href="index.html">Dashboard</a>
-        <a href="new-transaction.html">New Check</a>
-        <a href="transactions.html">History</a>
+        <a href="Chacktransaction.html">New Check</a>
+        <a href="transactionResult.html">History</a>
       </nav>
       <div class="profile">👤</div>
     </header>
 
     <main class="hero">
-      <h2>Check New Transaction</h2>
+      <h2>New Transaction Check</h2>
+      <p>Enter transaction details and check for suspicious activity</p>
+
       <form id="txnForm" class="txn-form">
-        <input type="number" id="amount" placeholder="Enter Amount" required />
-        <input
-          type="text"
-          id="accountNo"
-          placeholder="Account Number"
-          required
-        />
-        <input type="text" id="location" placeholder="Location" required />
-        <button type="submit" class="btn blue">Check</button>
+        <label>Amount (₹):</label>
+        <input type="number" id="amount" required />
+
+        <label>Time (HH:MM):</label>
+        <input type="time" id="time" required />
+
+        <label>Location:</label>
+        <select id="location" required>
+          <option value="">-- Select Location --</option>
+          <option>Indore</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>International</option>
+        </select>
+
+        <button type="submit" class="btn blue">Check Transaction</button>
       </form>
+
       <div id="result" class="result-box"></div>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>
